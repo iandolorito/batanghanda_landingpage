@@ -1,3 +1,5 @@
 /app/*.apk
 /storage/*
 !/storage/.htaccess
+/node_modules/
+/.vercel/

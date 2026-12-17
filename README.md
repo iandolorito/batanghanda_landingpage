@@ -1,6 +1,14 @@
 # BatangHanda landing page
 
-The feedback API needs PHP 7.4 or later with `pdo_sqlite`. Opening `index.html` directly or publishing only to a static host such as GitHub Pages will not run the feedback API.
+The landing page is static HTML, CSS, and JavaScript. The Vercel deployment uses a Node.js function for feedback and Neon Postgres for durable storage. The PHP/SQLite implementation remains available for local PHP development and the Docker deployment.
+
+## Vercel deployment
+
+Import this repository in Vercel and choose **Other** as the Framework Preset. Use the repository root, leave the Build Command blank, and set the Output Directory to `.`. The `vercel.json` rewrite keeps the page's existing `/api/feedback.php` URL and routes it to the Vercel Node.js function in `api/feedback.js`.
+
+Feedback needs a database. In Vercel, install the Neon Postgres integration from the Marketplace and connect it to this project. The function reads `DATABASE_URL` or `POSTGRES_URL`; Neon integrations normally add these as project environment variables. After connecting the database, redeploy so the Production deployment receives the variables. The function creates its tables the first time it is called. No Railway service or Railway URL is needed.
+
+The Vercel database starts empty. The local `storage/feedback.sqlite` database is not uploaded or migrated automatically. Check the deployed page and `https://YOUR-VERCEL-DOMAIN/api/feedback.php?limit=1`; the endpoint should return JSON before accepting feedback.
 
 ## Railway deployment
 
@@ -52,7 +60,7 @@ These steps require the owner's Google account and DNS access; publishing the co
 
 ## Feedback storage and operations
 
-Ratings, optional names, comments, and suggestions are saved in `storage/feedback.sqlite` and are public. No login or email is required. The database starts empty. The `storage/.htaccess` file blocks Apache downloads; ensure Apache permits its access rules (`AllowOverride AuthConfig`). Other web servers must explicitly deny requests to `/storage/`, or store the database outside the web root using the absolute `BH_FEEDBACK_DB_PATH` environment variable.
+Ratings, optional names, comments, and suggestions are public. No login or email is required. For local PHP development and the Docker/Railway deployment, they are saved in `storage/feedback.sqlite` or the configured `BH_FEEDBACK_DB_PATH`. The `storage/.htaccess` file blocks Apache downloads; ensure Apache permits its access rules (`AllowOverride AuthConfig`). Other web servers must explicitly deny requests to `/storage/`, or store the database outside the web root using the absolute `BH_FEEDBACK_DB_PATH` environment variable. Vercel stores feedback in the connected Neon Postgres database; it does not use this SQLite file.
 
 Back up feedback with SQLite's backup command/API, or stop writes before copying the database and any WAL files. Keep backups and the database out of source control. To remove abusive feedback, use SQLite administration to delete the relevant row from the `feedback` table by its `id`; do not change the private `settings` or rate-limit tables.
 
