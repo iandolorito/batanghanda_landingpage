@@ -7,7 +7,10 @@
   const submitButton = document.getElementById('feedback-submit');
   const status = document.getElementById('feedback-status');
   const listStatus = document.getElementById('feedback-list-status');
+  const marquee = document.getElementById('feedback-marquee');
+  const marqueeTrack = document.getElementById('feedback-marquee-track');
   const list = document.getElementById('feedback-list');
+  const clonesContainer = document.getElementById('feedback-list-clones');
   const empty = document.getElementById('feedback-empty');
   const moreButton = document.getElementById('feedback-load-more');
   const retryButton = document.getElementById('feedback-retry');
@@ -101,6 +104,70 @@
     return element;
   };
 
+  let marqueeFrame = 0;
+  let resizeTimer = 0;
+  const syncMarquee = () => {
+    clonesContainer.replaceChildren();
+    marquee.classList.toggle('is-animated', false);
+    marquee.classList.toggle('is-single-glide', false);
+    if (!list.children.length) return;
+    if (typeof window.requestAnimationFrame !== 'function' || typeof marquee.getBoundingClientRect !== 'function') return;
+
+    if (marqueeFrame) window.cancelAnimationFrame(marqueeFrame);
+    marqueeFrame = window.requestAnimationFrame(() => {
+      marqueeFrame = 0;
+      const cards = [...list.children];
+      if (!cards.length) return;
+
+      const viewportWidth = marquee.getBoundingClientRect().width;
+      const listWidth = list.getBoundingClientRect().width;
+      if (!viewportWidth || !listWidth) return;
+
+      if (cards.length === 1) {
+        const distance = viewportWidth + listWidth;
+        const duration = Math.max(12, distance / 55);
+        const startOffset = listWidth + Math.min(40, viewportWidth * 0.08);
+        const delay = -(duration * (startOffset / distance));
+        marqueeTrack.style.setProperty('--marquee-viewport', `${viewportWidth}px`);
+        marqueeTrack.style.setProperty('--marquee-duration', `${duration.toFixed(2)}s`);
+        marqueeTrack.style.setProperty('--marquee-delay', `${delay.toFixed(2)}s`);
+        marquee.classList.toggle('is-single-glide', true);
+        marquee.classList.toggle('is-animated', true);
+        return;
+      }
+
+      const computed = window.getComputedStyle(list);
+      const gap = parseFloat(computed.columnGap || computed.gap) || 22;
+      const unitWidth = listWidth + gap;
+      const copiesNeeded = Math.max(1, Math.ceil(viewportWidth / unitWidth));
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < copiesNeeded; i++) {
+        const group = document.createElement('div');
+        group.className = 'feedback-list';
+        group.setAttribute('aria-hidden', 'true');
+        cards.forEach((card) => {
+          const clone = card.cloneNode(true);
+          clone.removeAttribute('id');
+          group.append(clone);
+        });
+        fragment.append(group);
+      }
+      clonesContainer.replaceChildren(fragment);
+
+      const duration = Math.max(16, unitWidth / 46);
+      marqueeTrack.style.setProperty('--marquee-distance', `${unitWidth}px`);
+      marqueeTrack.style.setProperty('--marquee-duration', `${duration.toFixed(2)}s`);
+      marquee.classList.toggle('is-animated', true);
+    });
+  };
+
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncMarquee, 150);
+    }, { passive: true });
+  }
+
   const renderReview = (review) => {
     const card = createElement('article', 'feedback-card');
     const heading = createElement('div', 'feedback-card-heading');
@@ -158,8 +225,11 @@
         list.append(card);
       });
       offset += data.reviews.length;
-      empty.hidden = list.children.length > 0;
+      const hasReviews = list.children.length > 0;
+      empty.hidden = hasReviews;
+      marquee.hidden = !hasReviews;
       empty.textContent = 'No feedback yet. Your thoughts could be the first!';
+      syncMarquee();
       moreButton.hidden = !data.hasMore;
       retryButton.hidden = true;
       available = true;
