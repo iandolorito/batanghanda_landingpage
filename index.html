@@ -36,7 +36,7 @@
       "name": "BatangHanda",
       "operatingSystem": "Android 7.0+",
       "applicationCategory": "EducationalApplication",
-      "softwareVersion": "1.0.13",
+      "softwareVersion": "1.0.17+18",
       "fileSize": "145.7MB",
       "url": "https://batanghanda.online/",
       "downloadUrl": "https://github.com/iandolorito/batanghanda_landingpage/releases/download/app/BatangHanda.apk",
@@ -56,8 +56,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270102-2" />
-<script src="feedback.js?v=20270102-2" defer></script>
+<link rel="stylesheet" href="style.css?v=20270102-4" />
+<script src="feedback.js?v=20270102-4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -136,7 +136,7 @@
         <li><img src="assets/images/kid_friendly.webp" alt="" decoding="async" /> Kid Friendly</li>
       </ul>
 
-      <p class="hero-download-details">Version 1.0.13 &bull; 145.7 MB &bull; Android 7.0+<br />
+      <p class="hero-download-details">Version 1.0.17+18 &bull; 145.7 MB &bull; Android 7.0+ &bull; Free Account<br />
         <a href="#download">See installation guide &amp; QR code</a>
       </p>
 
@@ -172,9 +172,9 @@
         <h3 id="about-highlight-heading">Small lessons. Everyday readiness.</h3>
         <p>Start with one topic, explore it together, and let questions turn into conversations.</p>
         <ul>
-          <li>Five core preparedness topics to explore</li>
-          <li>Learning that families and teachers can share</li>
-          <li>Free to download on Android phones</li>
+          <li>Five core preparedness topics &amp; 6 interactive games</li>
+          <li>Learner profile with points, badges &amp; preparedness score</li>
+          <li>Free on Android phones (free account sign-up required)</li>
         </ul>
       </aside>
     </div>
@@ -210,7 +210,7 @@
       <article class="topic-card topic-blue" data-reveal data-reveal-delay="0">
         <div class="topic-icon"><img src="assets/images/learn.webp" alt="" loading="lazy" decoding="async" /></div>
         <h3>Natural Hazards Knowledge</h3>
-        <p>Learn about common natural hazards, their warning signs, and the risks they may bring.</p>
+        <p>Learn about Typhoon, Volcanic Eruption, Flood, and Earthquake &mdash; their warning signs and the risks they bring.</p>
       </article>
 
       <article class="topic-card topic-teal" data-reveal data-reveal-delay="60">
@@ -257,16 +257,16 @@
             <button class="showcase-tab is-active" type="button" role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" data-showcase-tab="home">Home Screen</button>
             <button class="showcase-tab" type="button" role="tab" id="tab-steps" aria-selected="false" aria-controls="panel-steps" data-showcase-tab="steps">Safety Steps</button>
             <button class="showcase-tab" type="button" role="tab" id="tab-gobag" aria-selected="false" aria-controls="panel-gobag" data-showcase-tab="gobag">Try GO BAG</button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-games" aria-selected="false" aria-controls="panel-games" data-showcase-tab="games">Safety Games</button>
+            <button class="showcase-tab" type="button" role="tab" id="tab-games" aria-selected="false" aria-controls="panel-games" data-showcase-tab="games">6 Games</button>
           </div>
 
           <div class="showcase-phone-shell">
             <div class="showcase-panel is-active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
-              <div class="showcase-home-preview">
-                <img src="assets/images/batanghanda_phone.webp" alt="BatangHanda Android app home screen with five colorful safety topics and games tab" loading="lazy" decoding="async" />
+              <div class="showcase-shot-card">
+                <img class="showcase-phone-img" src="assets/images/batanghanda_phone.webp" alt="BatangHanda Android app home screen with five colorful safety topics and games tab" loading="lazy" decoding="async" />
                 <div class="showcase-caption">
                   <strong>Kid-Friendly Home Menu</strong>
-                  <span>Big, colorful topic buttons let kids tap straight into videos or switch to the Games tab below.</span>
+                  <span>Big, colorful topic buttons let kids jump straight into lessons or switch between All Topics, Home, and Games in the bottom bar.</span>
                 </div>
               </div>
             </div>
@@ -310,15 +310,18 @@
 
             <div class="showcase-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden>
               <div class="mock-screen mock-screen-purple">
-                <div class="mock-topbar"><span>SAFETY GAMES</span><span class="mock-pill">Play &amp; Practice</span></div>
+                <div class="mock-topbar"><span>SAFETY GAMES</span><span class="mock-pill">6 Mini Games</span></div>
                 <div class="mock-card-hero">
                   <img src="assets/images/be_a_hero.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-                  <div><strong>Learn Through Play</strong><small>Fun activities right inside the Games tab</small></div>
+                  <div><strong>Test What You Learned</strong><small>Earn points &amp; unlock badges through play</small></div>
                 </div>
-                <div class="mock-game-list">
-                  <div class="mock-game-item"><strong>Hazard Spotter</strong><span>Match warning signs with the right safety action.</span></div>
-                  <div class="mock-game-item"><strong>Pack the GO BAG</strong><span>Choose essential emergency supplies before time runs out.</span></div>
-                  <div class="mock-game-item"><strong>First Aid Helper</strong><span>Practice calm, simple responses for everyday scrapes &amp; bumps.</span></div>
+                <div class="mock-game-list mock-game-grid">
+                  <div class="mock-game-item"><strong>Snake &amp; Ladder</strong><span>Roll and climb while answering safety prompts.</span></div>
+                  <div class="mock-game-item"><strong>Waste Segregation</strong><span>Sort recyclables and waste into the right bins.</span></div>
+                  <div class="mock-game-item"><strong>Eco Catcher</strong><span>Catch eco-friendly items to care for the planet.</span></div>
+                  <div class="mock-game-item"><strong>Hazard Finder</strong><span>Spot common hazards and safety signs early.</span></div>
+                  <div class="mock-game-item"><strong>First Aid Hero</strong><span>Practice calm care for everyday scrapes &amp; bumps.</span></div>
+                  <div class="mock-game-item"><strong>GO BAG Preparation</strong><span>Pack the right essentials before an emergency.</span></div>
                 </div>
               </div>
             </div>
@@ -329,32 +332,32 @@
           <article class="how-card how-blue">
             <img src="assets/images/learn.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <div>
-              <h3>Watch &amp; Learn Videos</h3>
-              <p>Bite-sized visual lessons break down scary hazard terms into calm, easy-to-follow stories kids actually enjoy watching.</p>
+              <h3>Visual Lessons Across 5 Topics</h3>
+              <p>Illustrated lessons cover Typhoon, Flood, Earthquake, Volcanic Eruption, Basic Wound Care, Climate Change, and GO BAG prep.</p>
             </div>
           </article>
 
           <article class="how-card how-purple">
             <img src="assets/images/be_a_hero.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <div>
-              <h3>Play &amp; Practice Games</h3>
-              <p>Built-in games reinforce every lesson so children remember what to pack, where to go, and how to stay calm.</p>
+              <h3>6 Fun Safety Games</h3>
+              <p>Play <strong>Snake &amp; Ladder</strong>, <strong>Waste Segregation</strong>, <strong>Eco Catcher</strong>, <strong>Hazard Finder</strong>, <strong>First Aid Hero</strong>, and <strong>GO BAG Preparation</strong>.</p>
             </div>
           </article>
 
           <article class="how-card how-green">
             <img src="assets/images/safe_secure.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <div>
-              <h3>100% Free &amp; Kid-Safe</h3>
-              <p>No accounts, no paywalls, and no distractions &mdash; built purely for learning at home, in school, or in the community.</p>
+              <h3>Profile, Badges &amp; Readiness Meter</h3>
+              <p>Sign up for a free account to track your child's <strong>Overall Preparedness</strong> score, earn points, and unlock badges like <em>Protector</em>.</p>
             </div>
           </article>
 
           <article class="how-card how-orange">
-            <img src="assets/images/stay_informed.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <img src="assets/images/kid_friendly.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <div>
-              <h3>Ready for Offline Moments</h3>
-              <p>Once installed on your Android phone, families and teachers can revisit core lessons anytime without constant data use.</p>
+              <h3>100% Free &amp; Parent-Guided</h3>
+              <p>Completely free with zero ads &mdash; parents or guardians can help children create their account and explore each topic together.</p>
             </div>
           </article>
         </div>
@@ -431,11 +434,12 @@
         <div class="apk-trust-badges" aria-label="APK safety highlights">
           <span class="apk-badge">Official GitHub Release</span>
           <span class="apk-badge">100% Free &amp; No Ads</span>
-          <span class="apk-badge">No Account Needed</span>
+          <span class="apk-badge">Free Account &amp; Progress</span>
         </div>
         <dl class="app-details">
-          <div><dt>Version</dt><dd>1.0.13</dd></div>
+          <div><dt>Version</dt><dd>1.0.17+18</dd></div>
           <div><dt>Requires</dt><dd>Android 7.0 or later</dd></div>
+          <div><dt>Account</dt><dd>Free sign-up required</dd></div>
           <div><dt>Download size</dt><dd>145.7 MB</dd></div>
           <div><dt>Price</dt><dd>Free</dd></div>
         </dl>
@@ -445,15 +449,15 @@
           <img class="qr-download-img" src="assets/images/download-qr.svg" alt="QR code to download BatangHanda APK on your Android phone" width="112" height="112" loading="lazy" decoding="async" />
           <div class="qr-download-copy">
             <h4>On a computer? Scan to download</h4>
-            <p>Point your Android phone's camera at this QR code to download <strong>BatangHanda v1.0.13</strong> directly to your phone.</p>
+            <p>Point your Android phone's camera at this QR code to download <strong>BatangHanda v1.0.17+18</strong> directly to your phone.</p>
           </div>
         </div>
 
         <details class="apk-release-notes">
-          <summary>What's in v1.0.13 &amp; why GitHub Releases?</summary>
+          <summary>What's in v1.0.17+18 &amp; why GitHub Releases?</summary>
           <ul>
-            <li>Includes all five core preparedness topics, safety videos, and interactive games.</li>
-            <li>Hosted directly on the developers' <a href="https://github.com/iandolorito/batanghanda_landingpage/releases" target="_blank" rel="noopener noreferrer">official GitHub Releases</a> so families and schools can download it for free without Play Store barriers.</li>
+            <li>Includes all five preparedness topics, 6 interactive safety games, and a learner profile with points, badges, and an Overall Preparedness tracker.</li>
+            <li>Hosted directly on the developers' <a href="https://github.com/iandolorito/batanghanda_landingpage/releases" target="_blank" rel="noopener noreferrer">official GitHub Releases</a> so families and schools can download it for free.</li>
           </ul>
         </details>
         <p class="download-note">Your browser may ask you to confirm the APK download. A Wi-Fi connection is recommended for the 145.7 MB file.</p>
@@ -463,18 +467,22 @@
         <h3 id="install-heading">How to install</h3>
         <ol class="install-steps">
           <li><div><h4>Download the app</h4><p>On your Android phone, tap a Download APK button (or scan the QR code). Follow your browser's download prompts, then wait for the APK to finish downloading.</p></div></li>
-          <li><div><h4>Open the APK</h4><p>Find the file in your browser's Downloads or your Files app, then tap it to open the installer.</p></div></li>
-          <li><div><h4>Install and explore</h4><p>If prompted, open Settings and allow installation from this source. Return to the installer, tap Install, then open BatangHanda.</p></div></li>
+          <li><div><h4>Open &amp; install the APK</h4><p>Find the file in your browser's Downloads or Files app and tap it. If prompted, allow installation from this source in Settings, then tap Install.</p></div></li>
+          <li><div><h4>Create a free account &amp; explore</h4><p>Open BatangHanda and sign up for a free account (parents or guardians can help kids register) to save points, unlock badges, and track preparedness progress.</p></div></li>
         </ol>
-        <p class="install-note">Settings and prompts vary by Android phone. Parents or guardians can help children with installation.</p>
+        <p class="install-note">Settings and prompts vary by Android phone. Parents or guardians should assist children with installation and account registration.</p>
       </article>
     </div>
 
     <div class="download-faq" aria-labelledby="faq-heading" data-reveal>
       <h3 id="faq-heading">Good to know</h3>
       <details>
+        <summary>Do I need an account to use BatangHanda?</summary>
+        <p>Yes. Creating a free BatangHanda account lets learners save their Overall Preparedness level, earn points, and unlock badges like <em>Protector</em> as they complete lessons and games. Parents or guardians should help children sign up.</p>
+      </details>
+      <details>
         <summary>Who is BatangHanda for?</summary>
-        <p>BatangHanda is designed for kids learning about hazards and preparedness. Parents, guardians, and teachers can explore the lessons with them and talk about what they learn.</p>
+        <p>BatangHanda is designed for kids learning about hazards and preparedness. Parents, guardians, and teachers can explore the lessons and games with them and talk about what they learn.</p>
       </details>
       <details>
         <summary>Which phones can use BatangHanda?</summary>
@@ -517,7 +525,7 @@
 
       <form class="feedback-form" id="feedback-form" data-endpoint="api/feedback.php">
         <h3>Share your thoughts</h3>
-        <p class="feedback-form-intro">No account needed. Just choose your stars to get started.</p>
+        <p class="feedback-form-intro">No login needed to leave feedback here. Just choose your stars to get started.</p>
         <fieldset class="rating-picker" aria-describedby="rating-choice-label">
           <legend>Your app rating <span class="field-required">(required)</span></legend>
           <div class="rating-options">

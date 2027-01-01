@@ -672,10 +672,10 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .hamburger:focus-visi
   flex-direction:column;
 }
 .showcase-panel[hidden]{ display:none; }
-.showcase-home-preview{
+.showcase-shot-card{
   flex:1;
   display:grid;
-  grid-template-columns:minmax(150px, 195px) minmax(0, 1fr);
+  grid-template-columns:minmax(150px, 196px) minmax(0, 1fr);
   gap:18px;
   align-items:center;
   padding:18px;
@@ -683,9 +683,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .hamburger:focus-visi
   background:linear-gradient(145deg, #EBF7FF 0%, #EEFBF0 100%);
   border:1px solid #D6E9F4;
 }
-.showcase-home-preview img{
+.showcase-phone-img{
   width:100%;
-  max-height:280px;
+  max-height:310px;
   object-fit:contain;
   margin:0 auto;
   filter:drop-shadow(0 12px 18px rgba(18,48,86,.22));
@@ -862,8 +862,12 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .hamburger:focus-visi
   display:grid;
   gap:10px;
 }
+.mock-game-grid{
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:8px;
+}
 .mock-game-item{
-  padding:12px 14px;
+  padding:10px 12px;
   border-radius:14px;
   background:var(--white);
   border:1px solid #E4D9FB;
@@ -1779,8 +1783,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .hamburger:focus-visi
   .showcase-stage{ padding:16px; border-radius:20px; }
   .showcase-tabs{ gap:6px; }
   .showcase-tab{ padding:8px 10px; font-size:.76rem; }
-  .showcase-home-preview{ grid-template-columns:1fr; text-align:center; padding:14px; }
-  .showcase-home-preview img{ max-height:220px; }
+  .showcase-shot-card{ grid-template-columns:1fr; text-align:center; padding:14px; }
+  .showcase-phone-img{ max-height:230px; }
+  .mock-game-grid{ grid-template-columns:1fr; }
   .gobag-items{ grid-template-columns:1fr; }
   .how-card{ grid-template-columns:46px minmax(0, 1fr); gap:12px; padding:15px 16px; }
   .how-card img{ width:46px; height:46px; }
